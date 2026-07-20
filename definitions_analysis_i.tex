@@ -24,6 +24,8 @@
 \newcommand{\minus}{\textrm{ --- }}
 \newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\infseq}[2]{(#1)^{\infty}_{#2}}
+\newcommand{\flim}[1]{\text{LIM}_{n \to \infty} #1}
 
 \newenvironment{df}[2][\relax]{
 \vspace{4mm}
@@ -1020,29 +1022,29 @@ No definitions found in this chapter.
 
 \begin{df}[Sequences]{Definition 5.1.1}
     Let $m$ be an integer.
-    A \emph{sequence $(a_n)^\infty_{n=m}$ of rational numbers} is any function from the set $\{ n \in \mathbb{Z} : n \ge m \}$ to $\mathbb{Q}$,
+    A \emph{sequence $\infseq{a_n}{n=m}$ of rational numbers} is any function from the set $\{ n \in \mathbb{Z} : n \ge m \}$ to $\mathbb{Q}$,
     i.e., a mapping which assigns to each integer $n$ greater or equal to $m$, a rational number $a_n$.
-    More informally, a sequence $(a_n)^\infty_{n=m}$ of rational numbers is a collection of rationals $a_m, a_{m+1}, a_{m+2}, \ldots$.
+    More informally, a sequence $\infseq{a_n}{n=m}$ of rational numbers is a collection of rationals $a_m, a_{m+1}, a_{m+2}, \ldots$.
 \end{df}
 
 
 \begin{df}[$\varepsilon$-steadiness]{Definition 5.1.3}
-    Let $\varepsilon > 0$. A sequence $(a_n)^\infty_{n=0}$ is said to be \emph{$\varepsilon$-steady} iff each pair $a_j, a_k$ of sequence elements is $\varepsilon$-close for every natural number $j, k$.
+    Let $\varepsilon > 0$. A sequence $\infseq{a_n}{n=0}$ is said to be \emph{$\varepsilon$-steady} iff each pair $a_j, a_k$ of sequence elements is $\varepsilon$-close for every natural number $j, k$.
     In other words, the sequence $a_0, a_1, a_2, \ldots$ is $\varepsilon$-steady iff $d(a_j, a_k) \le \varepsilon$ for all $j, k$.
 \end{df}
 
 
 \begin{df}[Eventual $\varepsilon$-steadiness]{Definition 5.1.6}
     Let $\varepsilon > 0$.
-    A sequence $(a_n)^\infty_{n=0}$ is said to be \emph{eventually $\varepsilon$-steady} iff the sequence $a_N, a_{N+1}, a_{N+2}, \ldots$ is $\varepsilon$-steady for some natural number $N \ge 0$.
+    A sequence $\infseq{a_n}{n=0}$ is said to be \emph{eventually $\varepsilon$-steady} iff the sequence $a_N, a_{N+1}, a_{N+2}, \ldots$ is $\varepsilon$-steady for some natural number $N \ge 0$.
     In other words, the sequence $a_0, a_1, a_2, \ldots$ is eventually $\varepsilon$-steady iff there exists an $N \ge 0$ such that $d(a_j, a_k) \le \varepsilon$ for all $j, k \ge N$.
 \end{df}
 
 
 \begin{df}[Cauchy sequences]{Definition 5.1.8}
-    A sequence $(a_n)^\infty_{n=0}$ of rational numbers is said to be a \emph{Cauchy sequence}
+    A sequence $\infseq{a_n}{n=0}$ of rational numbers is said to be a \emph{Cauchy sequence}
     iff for every rational number $\varepsilon > 0$,
-    the sequence $(a_n)^\infty_{n=0}$ is eventually $\varepsilon$-steady.
+    the sequence $\infseq{a_n}{n=0}$ is eventually $\varepsilon$-steady.
     In other words, the sequence $a_0, a_1, a_2, \ldots$ is a Cauchy sequence iff for every $\varepsilon > 0$, there exists an $N \ge 0$ such that $d(a_j, a_k) \le \varepsilon$ for all $j, k \ge N$.
 \end{df}
 
@@ -1050,7 +1052,7 @@ No definitions found in this chapter.
 \begin{df}[Bounded sequences]{Definition 5.1.12}
     Let $M \ge 0$ be rational.
     A finite sequence $a_1, a_2, \ldots, a_n$ is \emph{bounded by $M$} iff $\abs{a_i} \le M$ for all $1 \le i \le n$.
-    An infinite sequence $(a_n)^\infty_{n=1}$ is \emph{bounded by $M$} iff $\abs{a_i} \le M$ for all $i \ge 1$.
+    An infinite sequence $\infseq{a_n}{n=1}$ is \emph{bounded by $M$} iff $\abs{a_i} \le M$ for all $i \ge 1$.
     A sequence is said to be \emph{bounded} iff it is bounded by $M$ for some rational $M \ge 0$.
 \end{df}
 
@@ -1061,29 +1063,196 @@ No definitions found in this chapter.
 
 
 \begin{df}[Cauchy sequences are bounded]{Lemma 5.1.15}
-    Every Cauchy sequence $(a_n)^\infty_{n=1}$ is bounded.
+    Every Cauchy sequence $\infseq{a_n}{n=1}$ is bounded.
 \end{df}
 
 
 \subsection{Equivalent Cauchy sequences}
 
 \begin{df}[$\varepsilon$-close sequences]{Definition 5.2.1}
-    Let $(a_n)^\infty_{n=0}$ and $(b_n)^\infty_{n=0}$ be two sequences, and let $\varepsilon > 0$.
-    We say that the sequence $(a_n)^\infty_{n=0}$ is \emph{$\varepsilon$-close} to $(b_n)^\infty_{n=0}$ if $a_n$ is $\varepsilon$-close to $b_n$ for each $n \in \mathbb{N}$.
+    Let $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ be two sequences, and let $\varepsilon > 0$.
+    We say that the sequence $\infseq{a_n}{n=0}$ is \emph{$\varepsilon$-close} to $\infseq{b_n}{n=0}$ if $a_n$ is $\varepsilon$-close to $b_n$ for each $n \in \mathbb{N}$.
     In other words, the sequence $a_0, a_1, a_2, \ldots$ is $\varepsilon$-close to the sequence $b_0, b_1, b_2, \ldots$ iff $\abs{a_n - b_n} \le \varepsilon$ for all $n = 0, 1, 2, \ldots$.
 \end{df}
 
 
 \begin{df}[Eventually $\varepsilon$-close sequences]{Definition 5.2.3}
-    Let $(a_n)^\infty_{n=0}$ and $(b_n)^\infty_{n=0}$ be two sequences, and let $\varepsilon > 0$.
-    We say that the sequence $(a_n)^\infty_{n=0}$ is \emph{eventually $\varepsilon$-close} to $(b_n)^\infty_{n=0}$ iff there exists an $N \ge 0$ such that the sequences $(a_n)^\infty_{n=N}$ and $(b_n)^\infty_{n=N}$ are $\varepsilon$-close.
+    Let $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ be two sequences, and let $\varepsilon > 0$.
+    We say that the sequence $\infseq{a_n}{n=0}$ is \emph{eventually $\varepsilon$-close} to $\infseq{b_n}{n=0}$ iff there exists an $N \ge 0$ such that the sequences $\infseq{a_n}{n=N}$ and $\infseq{b_n}{n=N}$ are $\varepsilon$-close.
     In other words, $a_0, a_1, a_2, \ldots$ is eventually $\varepsilon$-close to $b_0, b_1, b_2, \ldots$ iff there exists an $N \ge 0$ such that $\abs{a_n - b_n} \le \varepsilon$ for all $n \ge N$.
 \end{df}
 
 
 \begin{df}[Equivalent sequences]{Definition 5.2.6}
-    Two sequences $(a_n)^\infty_{n=0}$ and $(b_n)^\infty_{n=0}$ are \emph{equivalent} iff for each rational $\varepsilon > 0$, the sequences $(a_n)^\infty_{n=0}$ and $(b_n)^\infty_{n=0}$ are eventually $\varepsilon$-close.
+    Two sequences $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ are \emph{equivalent} iff for each rational $\varepsilon > 0$, the sequences $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ are eventually $\varepsilon$-close.
     In other words, $a_0, a_1, a_2, \ldots$ and $b_0, b_1, b_2, \ldots$ are equivalent iff for every rational $\varepsilon > 0$, there exists an $N \ge 0$ such that $\abs{a_n - b_n} \le \varepsilon$  for all $n \ge N$.
 \end{df}
+
+
+\subsection{The construction of the real numbers}
+
+\begin{df}[Real numbers]{Definition 5.3.1}
+    A \emph{real number} is defined to be an object of the form $\flim{a_n}$, where $\infseq{a_n}{n=1}$ is a Cauchy sequence of rational numbers.
+    Two real numbers $\flim{a_n}$ and $\flim{b_n}$ are said to be equal iff $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are equivalent Cauchy sequences.
+    The set of all real numbers is denoted $\mathbb{R}$.
+\end{df}
+
+
+\begin{df}[Formal limits are well-defined]{Proposition 5.3.3}
+    Let $x = \flim{a_n}$, $y = \flim{b_n}$, and $z = \flim{c_n}$ be real numbers.
+    Then, with the above definition of equality for real numbers, we have $x = x$.
+    Also, if $x = y$, then $y = x$.
+    Finally, if $x = y$ and $y = z$, then $x = z$.
+\end{df}
+
+
+\begin{df}[Addition of reals]{Definition 5.3.4}
+    Let $x = \flim{a_n}$ and $y = \flim{b_n}$ be real numbers.
+    Then we define the sum $x + y$ to be $x + y \coloneqq \flim{a_n + b_n}$.
+\end{df}
+
+
+\begin{df}[Sum of Cauchy sequences is Cauchy]{Lemma 5.3.6}
+    Let $x = \flim{a_n}$ and $y = \flim{b_n}$ be real numbers.
+    Then $x + y$ is also a real number (i.e., $\infseq{a_n + b_n}{n=1}$ is a Cauchy sequence of rationals).
+\end{df}
+
+
+\begin{df}[Sum of equivalent Cauchy sequences are equivalent]{Lemma 5.3.7}
+    Let $x = \flim{a_n}$, $y = \flim{b_n}$, and $x' = \flim{a'_n}$ be real numbers.
+    Suppose that $x = x'$.
+    Then we have $x = y = x' + y$.
+\end{df}
+
+
+\begin{df}[Multiplication of reals]{Definition 5.3.9}
+    Let $x = \flim{a_n}$ and $y = \flim{b_n}$ be real numbers.
+    Then we define the product $xy$ to be $xy \coloneqq \flim{a_n b_n}$.
+\end{df}
+
+
+\begin{df}[Multiplication is well-defined]{Proposition 5.3.10}
+    Let $x = \flim{a_n}$ and $y = \flim{b_n}$ be real numbers.
+    Then $xy$ is also a real number.
+    Furthermore, if $x = x'$, then $xy = x'y$.
+\end{df}
+
+
+\begin{df}{Proposition 5.3.11}
+    All the laws of algebra from Proposition 4.1.7 hold not only for the integers, but for the reals as well.
+\end{df}
+
+
+\begin{df}[Sequences bounded away from zero]{Definition 5.3.12}
+    A sequence $\infseq{a_n}{n=1}$ of rational numbers is said to be \emph{bounded away from zero} iff there exists a rational number $c > 0$ such that $\abs{a_n} \ge c$ for all $n \ge 1$.
+\end{df}
+
+
+\begin{df}{Lemma 5.3.14}
+    Let $x$ be a non-zero real number.
+    Then $x = \flim{a_n}$ for some Cauchy sequence $\infseq{a_n}{n=1}$ which is bounded away from zero.
+\end{df}
+
+
+\begin{df}{Lemma 5.3.15}
+    Suppose that $\infseq{a_n}{n=1}$ is a Cauchy sequence which is bounded away from zero.
+    Then the sequence $\infseq{a^{-1}_n}{n=1}$ is also a Cauchy sequence.
+\end{df}
+
+
+\begin{df}[Reciprocals of real numbers]{Definition 5.3.16}
+    Let $x$ be a non-zero real number.
+    Let $\infseq{a_n}{n=1}$ be a Cauchy sequence bounded away from zero such that $x = \flim{a_n}$ (such a sequence exists by Lemma 5.3.14).
+    Then we define the reciprocal $x^{-1}$ by the formula $x^{-1} \coloneqq \flim{a^{-1}_n}$.
+    (From Lemma 5.3.15 we know that $x^{-1}$ is a real number.)
+\end{df}
+
+
+\begin{df}[Reciprocation is well defined]{Lemma 5.3.17}
+    Let $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ be two Cauchy sequences bounded away from zero such that $\flim{a_n} = \flim{b_n}$ (i.e., the two sequences are equivalent).
+    Then $\flim{a^{-1}_n} = \flim{b^{-1}_n}$.
+\end{df}
+
+
+\subsection{Ordering the reals}
+
+\begin{df}{Definition 5.4.1}
+    Let $\infseq{a_n}{n=1}$ be a sequence of rationals.
+    We say that this sequence is \emph{positively bounded away from zero} iff we have a positive rational $c > 0$ such that $a_n \ge c$ for all $n \ge 1$
+    (in particular, the sequence is entirely positive).
+    The sequence is \emph{negatively bounded away from zero} iff we have a negative rational $-c < 0$ such that $a_n \le -c$ for all $n \ge 1$
+    (in particular, the sequence is entirely negative).
+\end{df}
+
+
+\begin{df}{Definition 5.4.3}
+    A real number $x$ is said to be \emph{positive} iff it can be written as $x = \flim{a_n}$ for some Cauchy sequence $\infseq{a_n}{n=1}$ which is positively bounded away from zero.
+    $x$ is said to be \emph{negative} iff it can be written as $x = \flim{a_n}$ for some sequence $\infseq{a_n}{n=1}$ which is negatively bounded away from zero.
+\end{df}
+
+
+\begin{df}[Basic properties of positive reals]{Proposition 5.4.4}
+    For every real number $x$, exactly one of the following three statements is true:
+    (a) $x$ is zero;
+    (b) $x$ is positive;
+    (c) $x$ is negative.
+    A real number $x$ is negative if and only if $-x$ is positive.
+    If $x$ and $y$ are positive, then so are $x + y$ and $xy$.
+\end{df}
+
+
+\begin{df}[Absolute value]{Definition 5.4.5}
+    Let $x$ be a real number,
+    We define the \emph{absolute value $\abs{x}$} of $x$ to equal $x$ if $x$ is positive, $-x$ when $x$ is negative, and $0$ when $x$ is zero.    
+\end{df}
+
+
+\begin{df}[Ordering of the real numbers]{Definition 5.4.6}
+    Let $x$ and $y$ be real numbers.
+    We say that $x$ is \emph{greater than $y$}, and write $x > y$, iff $x - y$ is a positive real number, and $x < y$ iff $x - y$ is a negative real number.
+    We define $x \ge y$ iff $x > y$ or $x = y$, and similarly define $x \le y$.
+\end{df}
+
+
+\begin{df}{Proposition 5.4.7}
+    All the claims in Proposition 4.2.9 which held for rationals, continue to hold for real numbers.
+\end{df}
+
+
+\begin{df}{Proposition 5.4.8}
+    Let $x$ be a positive real number.
+    Then $x^{-1}$ is also positive.
+    Also, if $y$ is another positive number and $x > y$, then $x^{-1} < y^{-1}$.
+\end{df}
+
+
+\begin{df}[The non-negative reals are closed]{Proposition 5.4.9}
+    Let $a_1, a_2, a_3, \ldots$ be a Cauchy sequence of non-negative real numbers.
+    Then $\flim{a_n}$ is a non-negative real number.
+\end{df}
+
+
+\begin{df}{Corollary 5.4.10}
+    Let $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ be Cauchy sequences of rationals such that $a_n \ge b_n$ for all $n \ge 1$.
+    Then $\flim{a_n} \ge \flim{b_n}$.
+\end{df}
+
+
+\begin{df}[Bounding of reals by rationals]{Proposition 5.4.12}
+    Let $x$ be a positive real number.
+    Then there exists a positive rational number $q$ such that $q \le x$,, and there exists a positive integer $N$ such that $x \le N$.
+\end{df}
+
+
+\begin{df}[Archimedian property]{Corollary 5.4.13}
+    Leet $x$ and $\varepsilon$ be any positive real numbers.
+    Then there exists a positive integer $M$ such that $M \varepsilon > x$.
+\end{df}
+
+
+\begin{df}{Proposition 5.4.14}
+    Given any two real numbers $x < y$, we can find a rational number $q$ such that $x < q < y$.
+\end{df}
+
 
 \end{document}
