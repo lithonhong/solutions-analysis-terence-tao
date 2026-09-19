@@ -22,6 +22,10 @@
 
 \newcommand{\succr}[1]{#1 \textrm{++}}
 \newcommand{\minus}{\textrm{ --- }}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\infseq}[2]{(#1)^{\infty}_{#2}}
+\newcommand{\flim}[1]{\text{LIM}_{n \to \infty} #1}
 
 \newtheorem*{theorem}{Theorem}
 \newtheorem*{lemma}{Lemma}
@@ -82,7 +86,7 @@ No exercises from this subchapter.
     
     First, consider the base case $a = 0$.
     Then we have $(0 + b) + c = 0 + (b + c)$. By Lemma 2.2.2, we obtain $b + c = b + c$ as desired.
-    \par
+    
     Now we assume inductively that $(a + b) + c = a + (b + c)$;
     we now have to show $((\succr{a}) + b) + c = (\succr{a}) + (b+c)$ to close the induction.
     By applying Lemma 2.2.3 twice on the left-hand side, $((\succr{a}) + b) + c = (\succr{(a+b)}) + c = \succr{(a + b + c)}$.
@@ -3345,15 +3349,15 @@ No exercises from this subchapter.
 
 \begin{exer}{5.1.1}{
     Prove Lemma 5.1.15:
-    Every Cauchy sequence $(a_n)^\infty_{n=1}$ is bounded.
+    Every Cauchy sequence $\infseq{a_n}{n=1}$ is bounded.
 }
-    Suppose $(a_n)^\infty_{n=1}$ is a Cauchy sequence.
+    Suppose $\infseq{a_n}{n=1}$ is a Cauchy sequence.
     Then, the sequence is eventually $\varepsilon$-steady for every rational number $\varepsilon > 0$.
-    In particular, this sequence is eventually $1$-steady, or the sequence $(a_n)^\infty_{n=N}$ is $1$-steady.
+    In particular, this sequence is eventually $1$-steady, or the sequence $\infseq{a_n}{n=N}$ is $1$-steady.
     The sequence $(a_n)^{N-1}_{n=1}$ is finite, and thus is bounded by Lemma 5.1.14.
     By the definition of bounded sequences, the sequence is bounded by some rational $M \ge 0$.
     
-    The infinite sequence $(a_n)^\infty_{n=N}$ is eventually $1$-steady.
+    The infinite sequence $\infseq{a_n}{n=N}$ is eventually $1$-steady.
     This implies $d(a_j, a_k) = \abs{a_j - a_k} \le 1$ for all $j, k \ge N$.
     Take $k = N$, so $\abs{a_j - a_N} \le 1$.
     Then, 
@@ -3365,7 +3369,7 @@ No exercises from this subchapter.
         \abs{a_j - a_N + a_N} = \abs{a_j} \le \abs{a_j - a_N} + \abs{a_N}.
     \]
     Thus, by transitivity of inequality, we have $\abs{a_j} \le 1 + \abs{a_N}$.
-    Because $1 + \abs{a_N}$ is rational, the infinite sequence $(a_n)^\infty_{n=N}$ is bounded.
+    Because $1 + \abs{a_N}$ is rational, the infinite sequence $\infseq{a_n}{n=N}$ is bounded.
     Thus, the bound of the entire sequence is $\max{(M, 1 + \abs{a_N})}$\footnote{The maximum function is as defined by Tao in Lemma 5.3.6; however, this is not circular as its definition only relies on Proposition 2.2.13.}. \qed
 \end{exer}
 
@@ -3373,10 +3377,10 @@ No exercises from this subchapter.
 \subsection{Equivalent Cauchy sequences}
 
 \begin{exer}{5.2.1}{
-    Show that if $(a_n)^\infty_{n=1}$ and $(b_n)^\infty_{n=1}$ are equivalent sequences of rationals, then $(a_n)^\infty_{n=1}$ is a Cauchy sequence if and only if $(b_n)^\infty_{n=1}$ is a Cauchy sequence.
+    Show that if $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are equivalent sequences of rationals, then $\infseq{a_n}{n=1}$ is a Cauchy sequence if and only if $\infseq{b_n}{n=1}$ is a Cauchy sequence.
 }
-    Suppose $(a_n)^\infty_{n=1}$ and $(b_n)^\infty_{n=1}$ are equivalent sequences of rationals.
-    Suppose also $(a_n)^\infty_{n=1}$ is a Cauchy sequence; we will prove $(b_n)^\infty_{n=1}$ is a Cauchy sequence.
+    Suppose $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are equivalent sequences of rationals.
+    Suppose also $\infseq{a_n}{n=1}$ is a Cauchy sequence; we will prove $\infseq{b_n}{n=1}$ is a Cauchy sequence.
     The converse can be proven by reversing the roles of the sequences.
     
     From the definition of Cauchy sequences (Definition 5.1.8), there exists an $N_1 \ge 1$ such that $\abs{a_j - a_k} \le \varepsilon$ for all $j, k \ge N_1$.
@@ -3394,17 +3398,17 @@ No exercises from this subchapter.
         &\le \delta/3 + \delta/3 + \delta/3 = \delta.
     \end{align*}
     Hence, for every $\delta > 0$, there exists $N_3$ such that $\abs{b_j - b_k} \le \delta$ for any $j, k \ge N_3$.
-    This implies $(b_n)^\infty_{n=1}$ is a Cauchy sequence by definition. \qed
+    This implies $\infseq{b_n}{n=1}$ is a Cauchy sequence by definition. \qed
 \end{exer}
 
 
 \begin{exer}{5.2.2}{
     Let $\varepsilon > 0$.
-    Show that if $(a_n)^\infty_{n=1}$ and $(b_n)^\infty_{n=1}$ are eventually $\varepsilon$-close, then $(a_n)^\infty_{n=1}$ is bounded if and only if $(b_n)^\infty_{n=1}$ is bounded.
+    Show that if $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are eventually $\varepsilon$-close, then $\infseq{a_n}{n=1}$ is bounded if and only if $\infseq{b_n}{n=1}$ is bounded.
 }
     Let $\varepsilon > 0$ as given.
-    Suppose $(a_n)^\infty_{n=1}$ and $(b_n)^\infty_{n=1}$ are eventually $\varepsilon$-close.
-    Suppose also $(a_n)^\infty_{n=1}$ is bounded; we will prove $(b_n)^\infty_{n=1}$ is bounded.
+    Suppose $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are eventually $\varepsilon$-close.
+    Suppose also $\infseq{a_n}{n=1}$ is bounded; we will prove $\infseq{b_n}{n=1}$ is bounded.
     The converse can be proven by swapping the roles of the sequences.
 
     By definition of eventually $\varepsilon$-close sequences, there exists an $M \ge 0$ such that $\abs{b_n - a_n} \le \varepsilon$ for all $n \ge M$.
@@ -3418,9 +3422,122 @@ No exercises from this subchapter.
     \[
         \abs{b_n - a_n} + \abs{a_n} \le \varepsilon + N.
     \]
-    Thus, $\abs{b_n} \le \varepsilon + N$ for all $n$; it follows that $(b_n)^\infty_{n=M}$ is bounded by $(N + \varepsilon)$.
+    Thus, $\abs{b_n} \le \varepsilon + N$ for all $n$; it follows that $\infseq{b_n}{n=M}$ is bounded by $(N + \varepsilon)$.
     By Lemma 5.1.14, $(b_n)^{M-1}_{n=1}$ is finite, and thus is bounded by some rational $Z \ge 0$.
-    Hence, $(b_n)^\infty_{n=1}$ is bounded by $\max{(Z, \varepsilon + N)}$. \qed
+    Hence, $\infseq{b_n}{n=1}$ is bounded by $\max{(Z, \varepsilon + N)}$. \qed
 \end{exer}
+
+
+\subsection{The construction of the real numbers}
+
+\begin{exer}{5.3.1}{
+    Prove Proposition 5.3.3:
+    Let $x = \flim{a_n}$, $y = \flim{b_n}$, and $z = \flim{c_n}$ be real numbers.
+    Then, with the above definition of equality for real numbers, we have $x = x$.
+    Also, if $x = y$, then $y = x$.
+    Finally, if $x = y$ and $y = z$, then $x = z$.
+}
+    To prove reflexivity, we want to show that $\infseq{a_n}{n=1}$ and $\infseq{a_n}{n=1}$ are equivalent sequences.
+    Indeed, for all $n \in \mathbb{N}$, we have $\abs{a_n - a_n} = 0$, and is therefore less than $\varepsilon$ for all $\varepsilon > 0$.
+    Thus, $\infseq{a_n}{n=1}$ and $\infseq{a_n}{n=1}$ are equivalent sequences, hence $x = x$.
+
+    To prove symmetry, suppose $x = y$, and we fix a rational $\varepsilon > 0$.
+    Then, there exists an $N \ge 0$ such that $\abs{a_n - b_n} \le \varepsilon$ for all $n \ge N$.
+    Also, $\abs{b_n - a_n} = \abs{a_n - b_n}$, and is therefore also less than $\varepsilon$ for all $n \ge N$.
+    This implies $\infseq{b_n}{n=1}$ and $\infseq{a_n}{n=1}$ are equivalent sequences, and thus $y = x$.
+
+    To prove transitivity, suppose $x = y$ and $y = z$, and fix a rational $\varepsilon > 0$, then $\varepsilon/2 > 0$.
+    Then, there exists an $N_1 \ge 0$ such that $\abs{a_n - b_n} \le \varepsilon/2$ for all $n \ge N_1$.
+    Similarly, there exists an $N_2 \ge 0$ such that $\abs{b_n - c_n} \le \varepsilon/2$ for all $n \ge N_2$.
+    Then, for any $n \ge \max{(N_1, N_2)}$, we have
+    \begin{align*}
+        \abs{a_n - c_n}
+        &= \abs{(a_n - b_n) + (b_n - c_n)} \\
+        &\le \abs{a_n - b_n} + \abs{b_n - c_n} \\
+        &\le \varepsilon / 2 + \varepsilon / 2 = \varepsilon.
+    \end{align*}
+    Then, for all $\varepsilon > 0$, $\abs{a_n - c_n} \le \varepsilon$ for any $n \ge \max{(N_1, N_2)}$.
+    By definition, this means $\infseq{a_n}{n=1}$ and $\infseq{c_n}{n=1}$ are equivalent; hence $x = z$. \qed
+\end{exer}
+
+
+\begin{exer}{5.3.2}{
+    Prove Proposition 5.3.10:
+    Let $x = \flim{a_n}$ and $y = \flim{b_n}$ be real numbers.
+    Then $xy$ is also a real number.
+    Furthermore, if $x = x'$, then $xy = x'y$.
+}
+    To show $xy$ is a real number, we must show $\infseq{a_n b_n}{n=0}$ is a Cauchy sequence.
+    Then, we will show $a_j b_j$ and $a_k b_k$ are $\varepsilon$-close for all $\varepsilon > 0$.
+    Also, because $x$ and $y$ are real numbers, $a_j$ and $a_k$ are $\gamma$-close, and $b_j$ and $b_k$ are $\delta$-close.
+    By Proposition 4.3.7, this mans $a_j b_j$ and $a_k b_k$ are $(\gamma \abs{b_j} + \delta \abs{a_j} + \gamma \delta)$-close.
+    We want to choose a $\gamma$ and $\delta$ such that this is less than $\varepsilon$.
+
+    Because $\infseq{\abs{a_n}}{n=0}$ is Cauchy by definition of real numbers, they are bounded by Lemma 5.1.15; let $M_1 > 0$ be the number that bounds it.
+    Similarly, there exists a $M_2 > 0$ that bounds $\infseq{\abs{b_n}}{n=0}$.
+    Let $\min(m, n)$ be the smaller of $m$ and $n$.
+    We then choose $\gamma \coloneqq \min{(\varepsilon / (3M_2), \varepsilon/3)}$, $\delta \coloneqq \min{(\varepsilon / (3M_1), 1)}$.
+    Since $\gamma, \delta > 0$, there exists an $N \ge 0$ such that for any $j, k \ge N$, $a_j$ and $a_k$ are $\delta$-close, and $b_j$ an $b_k$ are $\gamma$-close.
+    As such,
+    \begin{align*}
+        &\gamma \abs{b_j} + \delta \abs{a_j} + \gamma \delta \\
+        \le& (\varepsilon / (3M_2)) \times M_2 + (\varepsilon / (3M_1)) \times M_1 + (\varepsilon / 3)(1) \\
+        =& \varepsilon / 3 + \varepsilon / 3 + \varepsilon / 3 = \varepsilon.
+    \end{align*}
+    Thus, by Proposition 4.3.7(e), $a_j b_j$ and $a_k b_k$ are $\varepsilon$-close, and thus $xy$ is a real number by previous argument.
+
+    Now, we show that if $x = x'$, then $xy = x'y$.
+    Let $x' = \flim{a'_n}$, so $\infseq{a_n}{n=0}$ and $\infseq{a'_n}{n=0}$ are equivalent sequences.
+    Because $\infseq{b_n}{n=1}$ is bounded, there exists a $M > 0$ which bounds it.
+    Then, for any $\varepsilon > 0$, $a_n$ and $a'_n$ are $\varepsilon / M$-close for some $n \ge N$.
+    By Proposition 4.3.7(g), $a_n b_n$ and $a'_n b_n$ are $\varepsilon/M \times \abs{b_n}$-close.
+    Since $\abs{b_n} \le M$, $\varepsilon/M \times \abs{b_n} \le \varepsilon/M \times M = \varepsilon$, hence $a_n b_n$ and $a'_n b_n$ are $\varepsilon$-close for all $n \ge N$.
+    By definition, this means $\infseq{a_n b_n}{n=1}$ and $\infseq{a'_n b_n}{n=0}$ are eventually $\varepsilon$-close; hence $xy = x'y$. \qed        
+\end{exer}
+
+
+\begin{exer}{5.3.3}{
+    Let $a, b$ be rational numbers.
+    Show that $a = b$ if and only if $\flim{a} = \flim{b}$ (i.e., the Cauchy sequences $a, a, a, a, \ldots$ and $b, b, b, b, \ldots$ are equivalent if and only if $a = b$).
+    This allows us to embed the rational numbers inside the real numbers in a well-defined manner.
+}
+    We will first prove the left-to-right implication.
+    Suppose $a = b$.
+    Then, for any $\varepsilon > 0$, $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ are eventually $\varepsilon$-close.
+    By definition, this means there exists an $N \ge 0$ such that $\abs{a - b} \le \varepsilon$ for all $n \ge N$.
+    But $a - b = 0$, so this holds true for all $n$ (i.e., we can pick any natural $N$).
+
+    Now consider the converse.
+    Suppose for the sake of contradiction that $a \ne b$, or $\abs{a - b} = q$ for some rational $q$.
+    If $\flim{a} = \flim{b}$, there exists a $N \ge 0$ such that $\abs{a - b} \le \varepsilon$ for all $n \ge N$.
+    Choose $\varepsilon \coloneqq q/2$.
+    Then, for all $n$, $\abs{a - b} = q > \varepsilon$.
+    This contradicts the hypothesis.
+    Hence, $\flim{a} = \flim{b}$, then $a = b$. \qed    
+\end{exer}
+
+
+\begin{exer}{5.3.4}{
+    Let $\infseq{a_n}{n=0}$ be a sequence of rational numbers which is bounded.
+    Let $\infseq{b_n}{n=0}$ be another sequence of rational numbers which is equivalent to $\infseq{a_n}{n=0}$.
+    Show that $\infseq{b_n}{b=0}$ is also bounded.
+}
+    Suppose $\infseq{a_n}{n = 0}$ is bounded, and let the bound be $M$.
+    Suppose also $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ are equivalent sequences.
+    Then, $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ are eventually $\varepsilon$-close for all $\varepsilon > 0$.
+    By Exercise 5.2.2, because $\infseq{a_n}{n=0}$ is bounded, $\infseq{b_n}{n=0}$ is also bounded. \qed
+\end{exer}
+
+
+\begin{exer}{5.3.5}{
+    Show that $\flim{1/n} = 0$.
+}
+    To show $\flim{1/n} = 0$, we have to show that $\infseq{1/n}{n=0}$ and $\infseq{0}{n=0}$ are equivalent.
+    In other words, for each rational $\varepsilon > 0$, we need to show there exists an $N \ge 0$ such that $\abs{1/n - 0} = \abs{1/n} \le \varepsilon$ for all $n \ge N$.
+    However, if $n \ge N$, then $1/n \le 1/N$.
+    Thus, it is sufficient to choose an $N$ such that $1/N \le \varepsilon$, or to choose an $N$ such that $N \ge 1/\varepsilon$.
+    This $N$ exists by Proposition 4.4.1, hence we are done. \qed
+\end{exer}
+
 
 \end{document}

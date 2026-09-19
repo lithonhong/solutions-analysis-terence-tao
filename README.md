@@ -1,5 +1,8 @@
 # Solutions for Analysis I and II by Terence Tao
 
+**Note:**
+As of 19 September 2026, this repository is on hiatus as I have decided to take a break from Analysis I.
+
 This repository stores my solutions for Analysis I (and II when I get to it) by Terence Tao.
 I have also included a list of definitions used in my solutions,
 which serve as an aide in reading the contianed documents,
