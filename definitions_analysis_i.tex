@@ -220,7 +220,7 @@ No definitions found in this chapter.
 
 
 \begin{df}[Multiplication is associative]{Proposition 2.3.5}
-    For any natural numbers $a, b, c$, we have $(a \times b)\times c = a \times (b \times c)$
+    For any natural numbers $a, b, c$, we have $(a \times b)\times c = a \times (b \times c)$.
 \end{df}
 
 
@@ -304,7 +304,7 @@ No definitions found in this chapter.
     Let $A, B$ be sets.
     We say that $A$ is a \emph{subset} of $B$, denoted $A \subseteq B$, iff every element of $A$ is also an element of $B$, i.e.
     \[
-        \text{For any object } x, \quad x \in a \implies x \in B.
+        \text{For any object } x, \quad x \in A \implies x \in B.
     \]
     We say that $A$ is a \emph{proper subset} of $B$, denoted $A \subsetneq B$, if $A \subseteq B$ and $A \ne B$.
 \end{df}
@@ -377,7 +377,7 @@ No definitions found in this chapter.
 
 
 \begin{df}[Infinity]{Axiom 3.7}
-    There exists a set $\mathbb{N}$, whose elements are called natural numbers, as well as an object $0$ in $\mathbb{N}$, and an object $\succr{n}$ assigned to every natural number $n \in \mathbb{N}$, such that the Peano axioms (Axioms 2.1 - 2.5) hold.
+    There exists a set $\mathbf{N}$, whose elements are called natural numbers, as well as an object $0$ in $\mathbf{N}$, and an object $\succr{n}$ assigned to every natural number $n \in \mathbf{N}$, such that the Peano axioms (Axioms 2.1 - 2.5) hold.
 \end{df}
 
 
@@ -611,7 +611,7 @@ No definitions found in this chapter.
 
 \begin{df}{Definition 3.6.5}
     Let $n$ be a natural number.
-    A set $X$ is said to have \emph{cardinality} $n$, iff it has equal cardinality with $\{ i \in \mathbb{N} : 1 \le i \le n \}$.
+    A set $X$ is said to have \emph{cardinality} $n$, iff it has equal cardinality with $\{ i \in \mathbf{N} : 1 \le i \le n \}$.
     We also say that $X$ \emph{has $n$ elements} iff it has cardinality $n$.
 \end{df}
 
@@ -635,7 +635,7 @@ No definitions found in this chapter.
 
 
 \begin{df}{Theorem 3.6.12}
-    The set of natural numbers $\mathbb{N}$ is infinite.
+    The set of natural numbers $\mathbf{N}$ is infinite.
 \end{df}
 
 
@@ -673,7 +673,7 @@ No definitions found in this chapter.
 \begin{df}[Integers]{Definition 4.1.1}
     An \emph{integer} is an expression of the form $a \minus b$, where $a$ and $b$ are natural numbers.
     Two integers are considered to be equal, $a \minus b = c \minus d$, if and only if $a + d = c + b$.
-    We let $\mathbb{Z}$ denote the set of all integers.
+    We let $\mathbf{Z}$ denote the set of all integers.
 \end{df}
 
 
@@ -707,7 +707,7 @@ No definitions found in this chapter.
 
 
 \begin{df}{Unlabeled Definition}
-    If $n$ is a positive natural number, we call $-n$ a \emph{negative integer}
+    If $n$ is a positive natural number, we call $-n$ a \emph{negative integer}.
 \end{df}
 
 
@@ -780,7 +780,7 @@ No definitions found in this chapter.
 \begin{df}{Definition 4.2.1}
     A \emph{rational number} is an expression of the form $a // b$, where $a$ and $b$ are integers and $b$ is non-zero; $a // 0$ is not considered to be a rational number.
     Two rational numbers are considered to be equal, $a // b = c // d$, if and only if $ad = cb$.
-    The set of all rational numbers is denoted $\mathbb{Q}$.
+    The set of all rational numbers is denoted $\mathbf{Q}$.
 \end{df}
 
 
@@ -1022,7 +1022,7 @@ No definitions found in this chapter.
 
 \begin{df}[Sequences]{Definition 5.1.1}
     Let $m$ be an integer.
-    A \emph{sequence $\infseq{a_n}{n=m}$ of rational numbers} is any function from the set $\{ n \in \mathbb{Z} : n \ge m \}$ to $\mathbb{Q}$,
+    A \emph{sequence $\infseq{a_n}{n=m}$ of rational numbers} is any function from the set $\{ n \in \mathbf{Z} : n \ge m \}$ to $\mathbf{Q}$,
     i.e., a mapping which assigns to each integer $n$ greater or equal to $m$, a rational number $a_n$.
     More informally, a sequence $\infseq{a_n}{n=m}$ of rational numbers is a collection of rationals $a_m, a_{m+1}, a_{m+2}, \ldots$.
 \end{df}
@@ -1071,7 +1071,7 @@ No definitions found in this chapter.
 
 \begin{df}[$\varepsilon$-close sequences]{Definition 5.2.1}
     Let $\infseq{a_n}{n=0}$ and $\infseq{b_n}{n=0}$ be two sequences, and let $\varepsilon > 0$.
-    We say that the sequence $\infseq{a_n}{n=0}$ is \emph{$\varepsilon$-close} to $\infseq{b_n}{n=0}$ if $a_n$ is $\varepsilon$-close to $b_n$ for each $n \in \mathbb{N}$.
+    We say that the sequence $\infseq{a_n}{n=0}$ is \emph{$\varepsilon$-close} to $\infseq{b_n}{n=0}$ if $a_n$ is $\varepsilon$-close to $b_n$ for each $n \in \mathbf{N}$.
     In other words, the sequence $a_0, a_1, a_2, \ldots$ is $\varepsilon$-close to the sequence $b_0, b_1, b_2, \ldots$ iff $\abs{a_n - b_n} \le \varepsilon$ for all $n = 0, 1, 2, \ldots$.
 \end{df}
 
@@ -1094,7 +1094,7 @@ No definitions found in this chapter.
 \begin{df}[Real numbers]{Definition 5.3.1}
     A \emph{real number} is defined to be an object of the form $\flim{a_n}$, where $\infseq{a_n}{n=1}$ is a Cauchy sequence of rational numbers.
     Two real numbers $\flim{a_n}$ and $\flim{b_n}$ are said to be equal iff $\infseq{a_n}{n=1}$ and $\infseq{b_n}{n=1}$ are equivalent Cauchy sequences.
-    The set of all real numbers is denoted $\mathbb{R}$.
+    The set of all real numbers is denoted $\mathbf{R}$.
 \end{df}
 
 
@@ -1139,7 +1139,7 @@ No definitions found in this chapter.
 
 
 \begin{df}{Proposition 5.3.11}
-    All the laws of algebra from Proposition 4.1.7 hold not only for the integers, but for the reals as well.
+    All the laws of algebra from Proposition 4.1.6 (Laws of algebra for integers) hold not only for the integers, but for the reals as well.
 \end{df}
 
 
@@ -1215,7 +1215,7 @@ No definitions found in this chapter.
 
 
 \begin{df}{Proposition 5.4.7}
-    All the claims in Proposition 4.2.9 which held for rationals, continue to hold for real numbers.
+    All the claims in Proposition 4.2.9 which held for rationals continue to hold for real numbers.
 \end{df}
 
 
@@ -1240,12 +1240,12 @@ No definitions found in this chapter.
 
 \begin{df}[Bounding of reals by rationals]{Proposition 5.4.12}
     Let $x$ be a positive real number.
-    Then there exists a positive rational number $q$ such that $q \le x$,, and there exists a positive integer $N$ such that $x \le N$.
+    Then there exists a positive rational number $q$ such that $q \le x$, and there exists a positive integer $N$ such that $x \le N$.
 \end{df}
 
 
 \begin{df}[Archimedian property]{Corollary 5.4.13}
-    Leet $x$ and $\varepsilon$ be any positive real numbers.
+    Let $x$ and $\varepsilon$ be any positive real numbers.
     Then there exists a positive integer $M$ such that $M \varepsilon > x$.
 \end{df}
 
@@ -1254,5 +1254,42 @@ No definitions found in this chapter.
     Given any two real numbers $x < y$, we can find a rational number $q$ such that $x < q < y$.
 \end{df}
 
+\subsection{The least upper bound property}
+
+\begin{df}[Upper bound]{Definition 5.5.1}
+    Let $E$ be a subset of $\mathbf{R}$, and let $M$ be a real number.
+    We say that $M$ is an \emph{upper bound} for $E$, iff we have $x \le M$ for every element in $E$.
+\end{df}
+
+\begin{df}[Least upper bound]{Definition 5.5.5}
+    Let $E$ be a subset of $\mathbf{R}$, and $M$ be a real number.
+    We say that $M$ is the \emph{least upper bound} for $E$ iff
+    (a) $M$ is an upper bound for $E$, and also
+    (b) any other upper bound $M^\prime$ for $E$ must be larger than or equal to $M$.
+\end{df}
+
+\begin{df}[Uniqueness of least upper bound]{Proposition 5.5.8}
+    Let $E$ be a subset of $\mathbf{R}$.
+    Then $E$ can have at most one least upper bound.
+\end{df}
+
+\begin{df}[Existence of least upper bound]{Theorem 5.5.9}
+    Let $E$ be a non-empty subset of $\mathbf{R}$.
+    If $E$ has an upper bound (i.e. $E$ has some upper bound $M$), then it must have exactly one least upper bound.
+\end{df}
+
+\begin{df}[Supremum]{Definition 5.5.10}
+    Let $E$ be a subset of the real numbers.
+    IF $E$ is non-empty and has some upper bound, we define $\sup{(E)}$ to be the least upper bound of $E$.
+    We introduce two additional symbols, $+\infty$ and $-\infty$.
+    If $E$ is non-empty and has no upper bound, we set $\sup{(E)} \coloneqq +\infty$;
+    if $E$ is empty, we set $\sup{(E)} \coloneqq -\infty$.
+    We refer to $\sup{(E)}$ as the \emph{supremum} of $E$, and also denote it by $\sup{E}$.
+\end{df}
+
+\begin{df}{Remark 5.5.15}
+    The greatest lower bound of a set $E$ is known as the \emph{infimum} and is denoted $\inf{(E)}$ or $\inf{E}$.
+    Everything we say about suprema has a counterpart for infima.
+\end{df}
 
 \end{document}
