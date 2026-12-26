@@ -1174,6 +1174,8 @@ No definitions found in this chapter.
 \end{df}
 
 
+
+
 \subsection{Ordering the reals}
 
 \begin{df}{Definition 5.4.1}
@@ -1261,6 +1263,7 @@ No definitions found in this chapter.
     We say that $M$ is an \emph{upper bound} for $E$, iff we have $x \le M$ for every element in $E$.
 \end{df}
 
+
 \begin{df}[Least upper bound]{Definition 5.5.5}
     Let $E$ be a subset of $\mathbf{R}$, and $M$ be a real number.
     We say that $M$ is the \emph{least upper bound} for $E$ iff
@@ -1268,15 +1271,18 @@ No definitions found in this chapter.
     (b) any other upper bound $M^\prime$ for $E$ must be larger than or equal to $M$.
 \end{df}
 
+
 \begin{df}[Uniqueness of least upper bound]{Proposition 5.5.8}
     Let $E$ be a subset of $\mathbf{R}$.
     Then $E$ can have at most one least upper bound.
 \end{df}
 
+
 \begin{df}[Existence of least upper bound]{Theorem 5.5.9}
     Let $E$ be a non-empty subset of $\mathbf{R}$.
     If $E$ has an upper bound (i.e. $E$ has some upper bound $M$), then it must have exactly one least upper bound.
 \end{df}
+
 
 \begin{df}[Supremum]{Definition 5.5.10}
     Let $E$ be a subset of the real numbers.
@@ -1287,9 +1293,93 @@ No definitions found in this chapter.
     We refer to $\sup{(E)}$ as the \emph{supremum} of $E$, and also denote it by $\sup{E}$.
 \end{df}
 
+
 \begin{df}{Remark 5.5.15}
     The greatest lower bound of a set $E$ is known as the \emph{infimum} and is denoted $\inf{(E)}$ or $\inf{E}$.
     Everything we say about suprema has a counterpart for infima.
 \end{df}
+
+
+\subsection{Real exponentiation, part I}
+
+\begin{df}[Exponentiating a real by a natural number]{Definition 5.6.1}
+    Let $x$ be a real number.
+    To raise $x$ to the power $0$, we define $x^0 \coloneqq 1$.
+    Now suppose recursively that $x^n$ has been defined for some natural number $n$, then we define $x^{n+1} \coloneqq x^n \times x$.    
+\end{df}
+
+
+\begin{df}[Exponentiating a real by an integer]{Definition 5.6.2}
+    Let $x$ be a non-zero real number.
+    Then for any negative integer $-n$, we define $x^{-n} \coloneqq 1/x^n$.
+\end{df}
+
+
+\begin{df}{Proposition 5.6.3}
+    All the properties in Propositions 4.3.10 and 4.3.12 remain valid if $x$ and $y$ are assumed to be real numbers instead of rational numbers.
+\end{df}
+
+
+\begin{df}{Definition 5.6.4}
+    Let $x \ge 0$ be a non-negative real, and let $n \ge 1$ be a positive integer.
+    We define $x^{1/n}$, also known as the \emph{$n^{\text{th}}$ root of x}, by the formula
+    \[
+        x^{1/n} \coloneqq \sup{ \{ y \in \mathbf{R} : y \ge 0 \text{ and } y^n \le x \}}.
+    \]
+    We often write $\sqrt{x}$ for $x^{1/2}$.
+\end{df}
+
+
+\begin{df}[Existence of $n^{\text{th}}$ roots]{Lemma 5.6.5}
+    Let $x \ge 0$ be a non-negative real, and let $n \ge 1$ be a positive integer.
+    Then the set $E \coloneqq \{ y \in \mathbf{R} : y \ge 0 \text{ and } y^n \le x \}$ is non-empty and is also bounded above.
+    In particular, $x^{1/n}$ is a real number.
+\end{df}
+
+
+\begin{df}{Lemma 5.6.6}
+    Let $x, y \ge 0$ be non-negative reals, and let $n, m \ge 1$ be positive integers.
+    \begin{enumerate}[topsep=0mm, label=(\alph*)]
+        \item If $y = x^{1/n}$, then $y^n = x$.
+        
+        \item Conversely, if $y^n = x$, then $y = x^{1/n}$.
+        
+        \item $x^{1/n}$ is a positive real number.
+        
+        \item We have $x > y$ if and only if $x^{1/n} > y^{1/n}$.
+        
+        \item If $x > 1$, then $x^{1/k}$ is a decreasing function of $k$.
+            If $x < 1$, then $x^{1/k}$ is an increasing function of $k$.
+            If $x = 1$, then $x^{1/k} = 1$ for all $k$.
+            
+        \item We have $(xy)^{1/n} = x^{1/n}y^{1/n}$.
+
+        \item We have $(x^{1/n})^{1/m} = x^{1/mn}$.
+    \end{enumerate}
+\end{df}
+
+
+\begin{df}{Lemma 5.6.8}
+    Let $a, a^{\prime}$ be integers and $b, b^{\prime}$ be positive integers such that $a/b = a^{\prime} / b^{\prime}$, and let $x$ be a positive real number.
+    Then we have $(x^{1/b^\prime})^{a^\prime} = (x^{1/b})^a$.
+\end{df}
+
+
+\begin{df}{Lemma 5.6.9}
+    Let $x, y > 0$ be positive reals, and let $q, r$ be rationals.
+    \begin{enumerate}[topsep=0mm, label=(\alph*)]
+        \item $x^q$ is a positive real.
+
+        \item $x^{q+r} = x^q x^r$ and $(x^q)^r = x^{qr}$.
+
+        \item $x^{-q} = 1/x^q$.
+
+        \item If $q > 0$, then $x > y$ if and only if $x^q > y^q$.
+
+        \item If $x > 1$, then $x^q > x^r$ if and only if $q > r$.
+            If $x < 1$, then $x^q > x^r$ if and only if $q < r$.
+    \end{enumerate}
+\end{df}
+
 
 \end{document}
