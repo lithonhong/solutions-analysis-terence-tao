@@ -3538,6 +3538,8 @@ No exercises from this subchapter.
     Thus, it is sufficient to choose an $N$ such that $1/N \le \varepsilon$, or to choose an $N$ such that $N \ge 1/\varepsilon$.
     This $N$ exists by Proposition 4.4.1, hence we are done. \qed
 \end{exer}
+
+
 \subsection{Ordering the reals}
 
 \begin{exer}{5.4.1}{
@@ -3682,9 +3684,10 @@ No exercises from this subchapter.
 \begin{exer}{5.4.4}{
     Show that for any positive real number $x > 0$ there exists a positive integer $N$ such that $x > 1/N > 0$.
 }
-    We first show that there exists a positive integer $N$ such that $x > 1/N$.
+    We claim that there exists a positive integer $N$ such that $x > 1/N$.
     By Proposition 5.4.8, this is equivalent to $x^{-1} < N$.
-    Indeed, by Proposition 5.4.12, we can find an integer $M$ such that $x^{-1} \le M$, so we take $N = M + 1 > 0$, which gives $x^{-1} < N$.
+    Indeed, by Proposition 5.4.12, we can find an integer $M$ such that $x^{-1} \le M$.
+    Taking $N = M + 1 > 0$ gives $x^{-1} < N$.
     Since $N$ is positive, $1/N$ is also positive, which means $x > 1/N > 0$ as desired. \qed
 
 \end{exer}
@@ -3713,6 +3716,7 @@ No exercises from this subchapter.
     Similarly, if $x < y$, then $y - x < \varepsilon$, thus $y - \varepsilon < x < y < y + \varepsilon$.
 
     For the nonstrict inequalities, first note that if $\abs{x - y} = \varepsilon$, then $x = y - \varepsilon$ or $x = y + \varepsilon$. We then have
+    
     \begin{align*}
         \abs{x - y} \le \varepsilon
         & \iff (\abs{x - y} < \varepsilon) \text{ or } (\abs{x - y} = \varepsilon) \\
@@ -3729,7 +3733,7 @@ No exercises from this subchapter.
     Show that $\abs{x - y} \le \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x = y$.
 }
     \begin{enumerate}[topsep=0mm, label=(\alph*)]
-        \item Show that $x \le y + \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x \le y$.
+        \item $x \le y + \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x \le y$.
 
         The backward direction is trivial: if $x \le y$, then $x \le y + \varepsilon$ because $\varepsilon > 0$.
         For the forward direction, we show the contrapositive: if $x > y$, then there exists some positive $\varepsilon$ such that $x > y + \varepsilon$. Indeed, set $\varepsilon = \frac{x - y}{2}$. We then have
@@ -3738,7 +3742,7 @@ No exercises from this subchapter.
         \end{align*}
         as required.
 
-        \item Show that $\abs{x - y} \le \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x = y$.
+        \item $\abs{x - y} \le \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x = y$.
 
         The backward direction is again trivial: if $x = y$, then $\abs{x - y} = 0 \le \varepsilon$.
         For the forward direction, we also prove the contrapositive: if $x \ne y$, then $\abs{x - y} > \varepsilon$ for some $\varepsilon > 0$.
@@ -3753,13 +3757,114 @@ No exercises from this subchapter.
     Show that if $a_n \le x$ for all $n \ge 1$, then $\flim{a_n} \le x$.
     Similarly, show that if $a_n \ge x$ for all $n \ge 1$, then $\flim{a_n} \ge x$.
 }
+    We only prove the first statement as both proofs are analogous.
     For the sake of contradiction, assume $\flim{a_n} > x$.
     By Proposition 5.4.14, there exists a rational $q$ such that $x < q < \flim{a_n}$.
     Let $b_n = q$ for any $n$, then $a_n < x < q = b_n$.
     By Corollary 5.4.10, $a_n < b_n$ for all $n \ge 1$ implies $\flim{a_n} \le \flim{b_n} = q < \flim{a_n}$, which is contradictory.
-    Hence, if $a_n \le x$ for all $n \ge 1$, then $\flim{a_n} \le x$.
-
-    The second statement can be shown similarly. \qed
+    Hence, if $a_n \le x$ for all $n \ge 1$, then $\flim{a_n} \le x$. \qed
 \end{exer}
+
+
+\subsection{The least upper bound property}
+
+\begin{exer}{5.5.1}{
+    Let $E$ be a subset of the real numbers $\mathbf{R}$, and suppose that $E$ has a least upper bound $M$ which is a real number, i.e. $M = \sup{(E)}$. Let $-E$ be the set
+    \[
+        -E \coloneqq \{ -x : x \in E \}.
+    \]
+    Show that $-M$ is the greatest lower bound of $-E$, i.e. $-M = \inf{(-E)}$.
+}
+    By Definition 5.5.5, we must show that $-M$ is a lower bound of $-E$ and that any other lower bound of $-E$ must be smaller than or equal to $-M$.
+    
+    We first show that $-M$ is indeed a lower bound of $-E$.
+    For any element $x \in -E$, $-x \in E$, so $-x \le M$ by Definition 5.5.1.
+    This gives $x \ge -M$, which implies $-M$ is indeed a lower bound of $-E$.
+
+    We now show that any other lower bound of $-E$ is smaller than or equal to $-M$.
+    Let $-A$ be a lower bound of $-E$; we want to show $-A \le -M$.
+    For any element $x \in E$, $-x \in -E$, which means $-A \le -x$ by Definition 5.5.1.
+    This implies $A \ge x$, so $A$ is an upper bound of $E$.
+    However, since $M$ is the least upper bound of $E$, we must have $A \ge M$ by Definition 5.5.5.
+    Hence $-A \le -M$ as desired. \qed    
+\end{exer}
+
+
+\begin{exer}{5.5.2}{
+    Let $E$ be a non-empty subset of $\mathbf{R}$, let $n \ge 1$ be an integer, and let $L < K$ be integers.
+    Suppose that $K/n$ is an upper bound for $E$, but that $L/n$ is not an upper bound for $E$.
+    Without using Theorem 5.5.9, show that there exists an integer $L < m \le K$ such that $m/n$ is an upper bound for $E$, but that $(m - 1)/n$ is not an upper bound for $E$.
+}
+    We prove by contradiction.
+    Suppose there does not exist an $L < m \le K$ such that $m/n$ is an upper bound for $E$, $(m - 1)/n$ is not an upper bound for $E$.
+    In other words, if $m/n$ is an upper bound for $E$, then $(m - 1)/n$ is also an upper bound for $E$.
+    We show by backward induction (Exercise 2.2.6) that this implies all $m$ of $L \le m \le K$ are upper bounds for $E$.
+    
+    The base case $m = K$ is trivial: $K/n$ is an upper bound of $E$.
+    Now suppose $j/n$, where $L \le j \le K$ is an upper bound for $E$; this implies $(j - 1)/n$ is also an upper bound for $E$.
+    Particularly, $(L+1)/n$ being an upper bound for $E$ implies $L/n$ is also an upper bound for $E$, a contradiction.
+    Hence, there exists an integer $L < m \le K$ such that $m/n$ is an upper bound for $E$, but that $(m - 1)/n$ is not an upper bound for $E$. \qed
+\end{exer}
+
+
+\begin{exer}{5.5.3}{
+    Let $E$ be a non-empty subset of $\mathbf{R}$, let $n \ge 1$ be an integer, and let $m, m^\prime$ be integers with the properties that $m/n$ and $m^\prime/n$ are upper bounds for $E$, but $(m - 1)/n$ and $(m^\prime - 1)/n$ are not upper bounds for $E$.
+    Show that $m = m^\prime$.
+}
+    We prove by contradiction.
+    Suppose $m \ne m^\prime$; without loss of generality, let $m > m^{\prime}$.
+    Then $m - 1 \ge m^\prime$, so $(m - 1)/n \ge m^{\prime}/n$.
+    Because $(m - 1)/n$ is not an upper bound for $E$, there exists an element $x \in E$ such that $x > (m-1)/n$.
+    However, $x \le m^\prime/n$ because $m^\prime/n$ is an upper bound for $E$.
+    This implies $x \le m^\prime/n \le (m-1)/n < x$, which is contradictory.
+    Hence, we have $m = m^\prime$ as desired. \qed
+\end{exer}
+
+
+\begin{exer}{5.5.4}{
+    Let $q_1, q_2, q_3, \ldots$ be a sequence of rational numbers with the property that $\abs{q_n - q_{n^\prime}} \le 1/M$ whenever $M \ge 1$ is an integer and $n, n^{\prime} \ge M$.
+    Show that $q_1, q_2, q_3, \ldots$ is a Cauchy sequence.
+    Furthermore, if $S \coloneqq \flim{q_n}$, show that $\abs{q_M - S} \le 1/M$ for every $M \ge 1$.
+}
+    \begin{enumerate}[topsep=0mm, label=(\alph*)]
+        \item $q_1, q_2, q_3, \ldots$ is a Cauchy sequence.
+
+            Let $\varepsilon > 0$ be a positive rational.
+            From Exercise 5.4.4, there exists a positive integer $P$ such that $1/P < \varepsilon$.
+            From the hypothesis, we also have $\abs{q_n - q_{n^\prime}} \le 1/P$ for any $n, n^\prime \ge P$.
+            Thus, $\abs{q_n - q_{n^\prime}} < \varepsilon$ for any $n, n^\prime \ge P$.
+            In other words, $\infseq{q_n}{n = 1}$ is eventually $\varepsilon$-steady for any $\varepsilon > 0$, so it is a Cauchy sequence.
+
+        \item If $S \coloneqq \flim{q_n}$, show that $\abs{q_M - S} \le 1/M$ for every $M \ge 1$.
+
+            For every $n \ge M$, we must have $\abs{q_n - q_M} \le 1/M$, so $q_M - 1/M \le q_n \le q_M + 1/M$ by Exercise 5.4.6.
+            To invoke Exercise 5.4.8, we need this to hold for all $n \ge 1$.
+            We define a new sequence $\infseq{a_n}{n=1}$ as such: $a_n = q_M$ if $n < M$, and $a_n = q_n$ if $n \ge M$.
+            Then for any $n \ge 1$, we have $q_M - 1/M \le a_n \le q_M + 1/M$.
+            Applying Exercise 5.4.8, we have $q_M - 1/M \le \flim{a_n} \le q_M + 1/M$.
+            From Exercise 5.4.6 again, we have $\abs{q_M - \flim{a_n}} \le 1/M$.
+            It is clear that $\flim{a_n} = \flim{q_n} = S$ as they are eventually equal.
+            Hence, $\abs{q_M - S} \le 1/M$ as required. \qed         
+    \end{enumerate}
+\end{exer}
+
+
+\begin{exer}{5.5.5}{
+    Establish an analogue of Proposition 5.4.14, in which ``rational'' is replaced by ``irrational'':
+    Given any two real numbers $x < y$, we can find an irrational number $q$ such that $x < q < y$.
+}
+    We first introduce a lemma: the sum $s$ of a rational number $a$ and an irrational number $b$ is irrational.
+    We prove by contradiction: suppose $s$ is rational.
+    Because $a + b = s$, we have $s - a = b$.
+    But because $s$ and $a$ are both rational, the difference $b$ must also be rational, which is contradictory.
+    Thus $s$ must be irrational.
+    
+    Consider the real numbers $x - \sqrt{2}$ and $y - \sqrt{2}$.
+    By Proposition 5.4.14, there exists a rational number $p$ such that $x - \sqrt{2} < p < y - \sqrt{2}$.
+    Adding $\sqrt{2}$ throughout, we have $x < p + \sqrt{2} < y$.
+    Since $\sqrt{2}$ is irrational by Proposition 4.4.4, $p + \sqrt{2}$ must also be irrational.
+    Hence we have found an irrational number $q \coloneqq p + \sqrt{2}$ such that $x < q < y$. \qed
+\end{exer}
+
 
 \end{document}
