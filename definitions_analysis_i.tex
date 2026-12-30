@@ -787,7 +787,7 @@ No definitions found in this chapter.
 \begin{df}{Definition 4.2.2}
     If $a // b$ and $c // d$ are rational numbers, we define their sum
     \[
-        (a // b) + (c // d) \coloneqq (ad = b) // (bd),
+        (a // b) + (c // d) \coloneqq (ad + bc) // (bd),
     \]
     their product
     \[
@@ -1302,7 +1302,7 @@ No definitions found in this chapter.
 \end{df}
 
 
-\begin{df}
+\begin{df}{Proposition 5.5.12}
     There exists a positive real number $x$ such that $x^2 = 2$.
 \end{df}
 
@@ -1372,6 +1372,14 @@ No definitions found in this chapter.
 \end{df}
 
 
+\begin{df}{Definition 5.6.7}
+    Let $x > 0$ be a positive real number, and let $q$ be a rational number.
+    To define $x^q$, we write $q = a/b$ for some integer $a$ and positive integer $b$, and define
+    \[
+        x^q \coloneqq (x^{1/b})^a.
+    \]
+\end{df}
+
 \begin{df}{Lemma 5.6.8}
     Let $a, a^{\prime}$ be integers and $b, b^{\prime}$ be positive integers such that $a/b = a^{\prime} / b^{\prime}$, and let $x$ be a positive real number.
     Then we have $(x^{1/b^\prime})^{a^\prime} = (x^{1/b})^a$.
@@ -1393,6 +1401,5 @@ No definitions found in this chapter.
             If $x < 1$, then $x^q > x^r$ if and only if $q < r$.
     \end{enumerate}
 \end{df}
-
 
 \end{document}

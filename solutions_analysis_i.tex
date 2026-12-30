@@ -3615,7 +3615,7 @@ No exercises from this subchapter.
     Prove the remaining claims in Proposition 5.4.7.
 }
     \begin{enumerate}[topsep=0mm,label=(\alph*)]
-        \item (Order trichotomy) Exactly one of the three statements $x = y$, $x < y$, or $x > y$ is true.
+        \item \textit{(Order trichotomy) Exactly one of the three statements $x = y$, $x < y$, or $x > y$ is true.}
 
             Consider the real number $x - y$.
             From Proposition 5.4.4, exactly one of $x - y$ being zero, positive, or negative is true.
@@ -3624,7 +3624,7 @@ No exercises from this subchapter.
             Thus, the three statements correspond to the three mutually exclusive cases of $x - y$.
             Hence, exactly one of the statements is true.
             
-        \item (Order is anti-symmetric) One has $x < y$ if and only if $y > x$.
+        \item \textit{(Order is anti-symmetric) One has $x < y$ if and only if $y > x$.}
 
             Suppose $x < y$; then $x - y$ is negative.
             Then, $-(x - y) = y - x$ is positive by Proposition 5.4.4.
@@ -3634,19 +3634,19 @@ No exercises from this subchapter.
             Then, $-(y - x) = x - y$ is negative by Proposition 5.4.4.
             Hence, $x < y$.
             
-        \item (Order is transitive) If $x < y$ and $y < z$, then $x < z$.
+        \item \textit{(Order is transitive) If $x < y$ and $y < z$, then $x < z$.}
 
             Suppose $x < y$ and $y < z$; then $y > x$ and $z > y$.
             Then, $y - x$ and $z - y$ are both positive.
             By Proposition 5.4.4, we have $(y - x) + (z - y) = z - x$, a positive number.
             Hence, $z > x$, and $x < z$.
             
-        \item (Addition preserves order) If $x < y$, then $x + z < y + z$.
+        \item \textit{(Addition preserves order) If $x < y$, then $x + z < y + z$.}
 
             Suppose $x < y$; then $x - y$ is negative.
             However, $(x + z) - (y + z) = x - y$; it follows that $(x + z) - (y + z)$ is negative, and thus $x + z < y + z$.
             
-        \item (Positive multiplication preserves order) If $x < y$ and $z$ is positive, then $xz < yz$.
+        \item textit{(Positive multiplication preserves order) If $x < y$ and $z$ is positive, then $xz < yz$.}
 
             This statement is proven in the book. \qed
     \end{enumerate}
@@ -3659,12 +3659,12 @@ No exercises from this subchapter.
 }
     We first prove the existence of $N$.
     Since $x$ is a real number, $x = \flim{a_n}$ for some Cauchy sequence $\infseq{a_n}{n=0}$.
-    Then, we can find a positive integer $M$ such that $|a_n - a_M| < \frac{1}{2}$ for all $n \ge M$.
+    Then, we can find a positive integer $M$ such that $|a_n - a_M| < 1/2$ for all $n \ge M$.
     By Proposition 4.4.1, there exists an integer $K$ and sufficient large $n$ such that
     \begin{align*}
         K \le a_M < K+1
-        & \iff K - \frac{1}{2} \le a_n < K + 1 + \frac{1}{2} \\
-        & \iff K - \frac{1}{2} \le x < K + 1 + \frac{1}{2}.
+        & \iff K - 1/2 \le a_n < K + 1 + 1/2 \\
+        & \iff K - 1/2 \le x < K + 1 + 1/2.
     \end{align*}
     For each of the following cases of $x$, we show that we can pick an $N$ such that $N \le x < N + 1$.
     \begin{enumerate}[topsep=0mm, label=(\alph*), itemsep=0pt]
@@ -3710,8 +3710,8 @@ No exercises from this subchapter.
     Show that $\abs{x - y} < \varepsilon$ if and only if $y - \varepsilon < x < y + \varepsilon$, and that $\abs{x - y} \le \varepsilon$ if and only if $y - \varepsilon \le x \le y + \varepsilon$.
 }
     We first prove the strict inequality condition.
-    The backward direction is clear: if $y - \varepsilon < x < y + \varepsilon$, then $-\varepsilon < x - y < \varepsilon$, thus $\abs{x - y} < \varepsilon$.
-    For the forward direction, we split into cases.
+    The backward implication is clear: if $y - \varepsilon < x < y + \varepsilon$, then $-\varepsilon < x - y < \varepsilon$, thus $\abs{x - y} < \varepsilon$.
+    For the forward implication, we split into cases.
     If $x \ge y$, then $x - y < \varepsilon$, which gives $y - \varepsilon < y \le x < y + \varepsilon$.
     Similarly, if $x < y$, then $y - x < \varepsilon$, thus $y - \varepsilon < x < y < y + \varepsilon$.
 
@@ -3735,18 +3735,18 @@ No exercises from this subchapter.
     \begin{enumerate}[topsep=0mm, label=(\alph*)]
         \item $x \le y + \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x \le y$.
 
-        The backward direction is trivial: if $x \le y$, then $x \le y + \varepsilon$ because $\varepsilon > 0$.
-        For the forward direction, we show the contrapositive: if $x > y$, then there exists some positive $\varepsilon$ such that $x > y + \varepsilon$. Indeed, set $\varepsilon = \frac{x - y}{2}$. We then have
+        The backward implication is trivial: if $x \le y$, then $x \le y + \varepsilon$ because $\varepsilon > 0$.
+        For the forward implication, we show the contrapositive: if $x > y$, then there exists some positive $\varepsilon$ such that $x > y + \varepsilon$. Indeed, set $\varepsilon = (x - y)/2$. We then have
         \begin{align*}
-            x > y + \frac{x - y}{2} \iff 2x > 2y + x - y \iff x > y
+            x > y + (x - y)/2 \iff 2x > 2y + x - y \iff x > y
         \end{align*}
         as required.
 
         \item $\abs{x - y} \le \varepsilon$ for all real numbers $\varepsilon > 0$ if and only if $x = y$.
 
-        The backward direction is again trivial: if $x = y$, then $\abs{x - y} = 0 \le \varepsilon$.
-        For the forward direction, we also prove the contrapositive: if $x \ne y$, then $\abs{x - y} > \varepsilon$ for some $\varepsilon > 0$.
-        Notice that $\abs{x - y} > 0$ because $x \ne y$, so we simply set $\varepsilon = \frac{\abs{x - y}}{2}$.
+        The backward implication is again trivial: if $x = y$, then $\abs{x - y} = 0 \le \varepsilon$.
+        For the forward implication, we also prove the contrapositive: if $x \ne y$, then $\abs{x - y} > \varepsilon$ for some $\varepsilon > 0$.
+        Notice that $\abs{x - y} > 0$ because $x \ne y$, so we simply set $\varepsilon = \abs{x - y}/2$.
         It is clear that $0 < \varepsilon < \abs{x - y}$. \qed
     \end{enumerate}
 \end{exer}
@@ -3866,5 +3866,257 @@ No exercises from this subchapter.
     Hence we have found an irrational number $q \coloneqq p + \sqrt{2}$ such that $x < q < y$. \qed
 \end{exer}
 
+
+\subsection{Real exponentiation, part I}
+\begin{exer}{5.6.1}{
+    Prove Lemma 5.6.6.
+}
+    Any mention of Proposition 4.3.10 and Proposition 4.3.12 refers to their real counterparts as detailed in Proposition 5.6.3.
+    
+    Let $x, y \ge 0$ be non-negative reals, and let $n, m \ge 1$ be positive integers.
+    \begin{enumerate}[topsep=0mm, label=(\alph*)]
+        \item \textit{If $y = x^{1/n}$, then $y^n = x$.}
+
+        Let $E \coloneqq \{ r \in \mathbf{R} : r \ge 0 \text{ and } r^n \le x \}$, and let $0 < \varepsilon < 1$ be a positive real.
+        Since $y = x^{1/n}$, we have $y = \sup{E}$.
+        We prove $y^n = x$ by showing that $y^n < x$ and $y^n > x$ both lead to contradictions.
+
+        First suppose $y^n < x$.
+        We claim that this implies $(y + \varepsilon)^n \le x$, or $y$ is not the least upper bound of $E$, which contradicts the definition of $y$.
+        We claim that we can find a positive real $M$ such that $(y + \varepsilon)^n \le y^n + M\varepsilon$, and prove this by induction on $n$.
+        The base case $n = 1$ is trivial: taking $M = 1$ gives $y + \varepsilon \le y + \varepsilon$.
+        Now suppose there exists a positive real $M$ such that $(y + \varepsilon)^n \le y^n + M\varepsilon$ for some $n \ge 1$; we want to show that $(y + \varepsilon)^{n+1} \le y^{n+1} + M^\prime \varepsilon$ for some positive real $M^\prime$.
+        We then have
+        \begin{align*}
+            (y + \varepsilon)^{n+1}
+            &= (y + \varepsilon)(y+\varepsilon)^n \\
+            &\le (y + \varepsilon)(y^n + M\varepsilon) \\
+            &= y^{n+1} + M \varepsilon y + \varepsilon y^n + M \varepsilon^2 \\
+            &\le y^{n+1} + \varepsilon(My + y^n + M\varepsilon) \\
+            &\le y^{n+1} + \varepsilon(My + y^n + M)
+        \end{align*}
+        We set $M^\prime \coloneqq My + y^n + M$; and note that $M^\prime > 0$.
+        This gives $(y + \varepsilon)^{n+1} \le y^{n+1} + M^\prime \varepsilon$ as desired.
+        Therefore, choosing $\varepsilon = \min{\left(1/2, (x - y^n)/2M \right)}$ gives
+        \[
+            (y + \varepsilon)^n \le y^n + M\varepsilon \le x
+        \]
+
+        Now suppose $y^n > x$.
+        Choose $0 < \varepsilon < y$.
+        We claim that this implies $(y - \varepsilon)^n > x$, or $y - \varepsilon$ is an upper bound of $E$, contradicting the definition of $y$.
+        We claim that we can find a positive integer $N$ such that $(y - \varepsilon)^n \ge y^n - N\varepsilon$, and prove this by induction on $n$.
+        The base case $n = 1$ is again trivial: $y - \varepsilon \ge y - \varepsilon$ with $N = 1$.
+        Now suppose there exists a positive real $N$ such that $(y - \varepsilon)^n \ge y^n - N\varepsilon$; we want to show that $(y - \varepsilon)^{n+1} \ge y^{n+1} - N^\prime \varepsilon$ for some positive real $N^\prime$.
+        Indeed, we have
+        \begin{align*}
+            (y - \varepsilon)^{n+1}
+            &= (y - \varepsilon)(y - \varepsilon)^n \\
+            &\ge (y - \varepsilon)(y^n - N\varepsilon) \\
+            &= y^{n+1} - \varepsilon(y^n - N\varepsilon + Ny) \\
+            &\ge y^{n+1} - \varepsilon(y^n + Ny)
+        \end{align*}
+        Setting $N^\prime \coloneqq y^n + Ny$ gives $(y - \varepsilon)^{n+1} \ge y^{n+1} - N^\prime \varepsilon$, as desired.
+        We take $0 < \varepsilon < \min{\left(1/2, y/2, (y^n - x)/2N \right)}$, such that $(y - \varepsilon)^n \ge y^n - N\varepsilon > x$.
+        
+        We now have two corollaries from this statement:
+        \[
+            (x^{1/n})^n = x \qquad \text{ and } \qquad  a^{1/n} = S = b^{1/n} \iff a = S^n = b.
+        \]
+        These corollaries will be used without further comment.
+
+        \item \textit{Conversely, if $y^n = x$, then $y = x^{1/n}$.}
+
+        Suppose $y^n = x$; then from the corollary in part (a), we have $y^n = (x^{1/n})^n$.
+        By Proposition 4.3.12(c), this implies $y = x^{1/n}$ as $n$ is an integer.
+
+        As with part (a), this statement has the corollaries
+        \[
+            (x^n)^{1/n} = x \qquad \text{ and } x^n = y^n \iff x = y
+        \]
+        that we will also use without further comment.
+        
+        \item \textit{$x^{1/n}$ is a positive real number.}
+
+        \begin{remark}
+            Here we prove that the statement is true iff $x > 0$; otherwise $x = 0$ gives $x^{1/n} = 0$, making the statement false.
+        \end{remark}
+
+        Let $E \coloneqq \{ z \in \mathbf{R} : z \ge 0 \text{ and } z^n \le x \}$.
+        Then $x^{1/n} = \sup{E}$ by Definition 5.6.4, and $x^{1/n} \ge z$ for any $z \in E$ as $x^{1/n}$ is an upper bound for $E$.
+        But $z \ge 0$, so $x^{1/n} \ge z \ge 0$.
+
+        We claim that $x^{1/n} > 0$ iff $x > 0$ by proving the contrapositive, $x^{1/n} = 0$ iff $x = 0$.
+        (This is the contrapositive because we have shown that both $x$ and $x^{1/n}$ are non-negative).
+        The forward implication follows by taking the equation to the $n^\text{th}$ power: $x = (x^{1/n})^n = 0^n = 0$.
+        For the backward implication, $x = 0$ forces $E = \{ 0 \}$, so $x^{1/n} = \sup{E} = 0$, and we are done.
+        
+        \item \textit{We have $x > y$ if and only if $x^{1/n} > y^{1/n}$.}
+
+        We first prove the backward implication: if $x^{1/n} > y^{1/n}$, then $x > y$.
+        Suppose $x^{1/n} > y^{1/n}$.
+        By Proposition 4.3.10(c), this implies $(x^{1/n})^n > (y^{1/n})^n$.
+        But this is equivalent to $x > y$, and we are done.
+
+        We now prove the forward implication: if $x > y$, then $x^{1/n} > y^{1/n}$.
+        We prove the contrapositive: if $x^{1/n} \le y^{1/n}$, then $x \le y$.
+        The inequality case holds from reversing the roles of $x$ and $y$ in the backwards implication.
+        Also, from $x^{1/n} = y^{1/n}$ we also have $x = y$.
+        Hence, we have shown that $x > y$ if and only if $x^{1/n} > y^{1/n}$.
+        
+        \item \textit{If $x > 1$, then $x^{1/k}$ is a decreasing function of $k$.
+            If $x < 1$, then $x^{1/k}$ is an increasing function of $k$.
+            If $x = 1$, then $x^{1/k} = 1$ for all $k$.}
+
+        \begin{remark}
+            Again, we enforce an additional condition that $k$ ranges over the positive integers, as exponentiation by reals is only covered in the following chapter, and exponentiation by rationals not in the form $1/n$ (where $n$ is an integer) is exactly Lemma 5.6.9(e).
+            We also note that if $x = 0$, then $x^{1/k} = 0$ for all $k$.
+        \end{remark}
+
+        First, consider the case where $x = 1$.
+        We know $1^k = 1$ for any positive integer $k$, so $1 = 1^{1/k}$ as desired.
+
+        We rewrite the other two statements as follows:
+        Let $k, m$ be positive integers where $k > m$.
+        If $x > 1$, then $x^{1/k} < x^{1/m}$.
+        If $x < 1$, then $x^{1/k} > x^{1/m}$.
+
+        Suppose $x > 1$.
+        We have
+        \begin{align*}
+            x^{1/k} < x^{1/m}
+            & \iff x^m < x^k & \text{(Proposition 4.3.10(c), $(km)^\text{th}$ power)}\\
+            & \iff x^m < x^{m+n} & \text{(Substituting $k = m+n$)} \\
+            & \iff 1 < x^n & \text{(Definition 5.6.2, multiplying by $x^{-m}$)}
+        \end{align*}
+        in which we know that if $x > 1$, then $x^n > 1^n = 1$ from Proposition 4.3.10(c).
+
+        The last statement can be proven by reversing all inequality signs in the proof above.
+            
+        \item \textit{We have $(xy)^{1/n} = x^{1/n}y^{1/n}$.}
+
+        Note that if $x$ or $y$ is equal to $0$, both sides are equal to zero.
+        We will now assume $x, y > 0$.
+
+        Let $S \coloneqq ((xy)^{1/n})^n$.
+        Then by the corollary in (a) we have
+        \[
+            S = ((xy)^{1/n})^n = xy.
+        \]
+        Also, by Proposition 4.3.10(a) and the corollary in (a) we have
+        \[
+            (x^{1/n}y^{1/n})^n = (x^{1/n})^n(y^{1/n})^n = xy = S.
+        \]
+        Since $S = ((xy)^{1/n})^n = (x^{1/n}y^{1/n})^n$, taking the $n^\text{th}$ root gives $(xy)^{1/n} = x^{1/n}y^{1/n}$.
+
+        \item \textit{We have $(x^{1/n})^{1/m} = x^{1/mn}$.}
+
+        Again, if $x = 0$, then both expressions are equal to $0$. Thus we assume $x > 0$.
+
+        Let $S = ((x^{1/n})^{1/m})^{mn}$.
+        Then,
+        \[ 
+            S = ((x^{1/n})^{1/m})^{mn} = (x^{1/n})^n = x.
+        \]
+        Also,
+        \[
+            (x^{1/mn})^{mn} = x = S.
+        \]
+        Since $S = ((x^{1/n})^{1/m})^{mn} = (x^{1/mn})^{mn}$, we have $(x^{1/n})^{1/m} = x^{1/mn}$. \qed
+    \end{enumerate}
+    \begin{remark}
+        Parts (f) and (g) can also be proven by contradiction.
+    \end{remark}
+\end{exer}
+
+
+\begin{exer}{5.6.2}{
+    Prove Lemma 5.6.9.
+}
+    Let $x, y > 0$ be positive reals, and let $q, r$ be rationals.
+    Let $q \coloneqq a / b$ and $r = c / d$ for integers $a, b, c, d$ and $b, d > 0$.
+    \begin{enumerate}[topsep=0mm, label=(\alph*)]
+        \item \textit{$x^q$ is a positive real.}
+
+        We have $x^q = (x^{1/b})^a$ by Definition 5.6.7.
+        By Lemma 5.6.6(c), we know $x^{1/b}$ is a positive real.
+        Thus, by Proposition 4.3.12(b), we know $(x^{1/b})^a = x^q$ is also a positive real.
+        For the sake of rigour, we note that when $a = 0$, $(x^{1/b})^a = 1 > 0$.
+
+        \item \textit{$x^{q+r} = x^q x^r$ and $(x^q)^r = x^{qr}$.}
+
+        For the first equality, we have, by Definition 5.6.3 and Lemma 5.6.8,
+        \[
+            x^{q+r} = x^{(ad+bc)/bd} = (x^{1/bd})^{ad + bc} = x^{ad/bd} x^{bc/bd} = x^{a/b} x^{c/d} = x^q x^r.
+        \]
+    
+        For the second equality, we first prove a lemma: $(x^a)^{1/b} = (x^{1/b})^a = x^{a/b}$.
+        The latter two expressions are equivalent by Definition 5.6.7.
+        Let $z = (x^{1/b})^a$; then $z^b = ((x^{1/b})^a)^b = ((x^{1/b})^b)^a = x^a$.
+        This implies $z = (x^a)^{1/b}$ by Lemma 5.6.6(b).
+        
+        From this lemma, we have
+        \[
+            (x^q)^r = (x^{a/b})^{c/d} = (((x^{1/b})^a)^{1/d})^c = (((x^{1/b})^{1/d})^a)^c.
+        \]
+        From Lemma 5.6.6(g) we then obtain
+        \[
+            (x^q)^r = (((x^{1/b})^{1/d})^a)^c = (x^{1/bd})^{ac} = x^{ac/bd} = x^{qr}.
+        \]
+
+        \item \textit{$x^{-q} = 1/x^q$.}
+        Let $r = -1$.
+        Then from part (b), we have
+        \[
+            x^{-q} = x^{qr} = (x^q)^r = (x^q)^{-1} = 1/x^q.
+        \]
+
+        \item \textit{If $q > 0$, then $x > y$ if and only if $x^q > y^q$.}
+
+        We start by proving a stronger Proposition 4.3.10(c):
+        If $x$ and $y$ are positive reals and $n$ is a positive integer, then $x > y$ iff $x^n > y^n$.
+        The backward implication is the second statement of Proposition 4.3.10(c).
+        The forward implication is the contrapositive of the first statement of Proposition 4.3.10(c).
+        
+        Since $q > 0$, we have $q = a/b$ where $a, b > 0$.
+        For the forward implication, we have $x > y$ if and only if $x^{1/b} > y^{1/b}$ by Lemma 5.6.6(d).
+        However, this is logically equivalent to $x^q = (x^{1/b})^a > (y^{1/b})^a = y^q$ by the stronger version of Proposition 4.3.10(c) above.
+
+        \item \textit{If $x > 1$, then $x^q > x^r$ if and only if $q > r$.
+            If $x < 1$, then $x^q > x^r$ if and only if $q < r$.}
+
+        We begin by noting that $x^q > x^r \iff x^{q - r} > 1$ since $x^r > 0$, so it suffices to show that $x^{q - r} > 1$.
+        
+        Suppose $x > 1$.
+        We have $q > r \iff q - r > 0$.
+        This is true iff $x^{q - r} > 1^{q - r} = 1$ due to part (d), since $x > 1$ by hypothesis.
+
+        Similarly, suppose $x < 1$; then $q < r \iff r - q > 0$.
+        Applying part (d), we obtain $1 = 1^{r - q} > x^{r - q} = (x^{q-r})^{-1}$.
+        By Proposition 4.3.12(b), $1 = 1^{-1} < x^{q - r}$, and we are done.
+        
+        \item \textit{$(xy)^q = x^q y^q$.}
+
+        As $q = a/b$, we have $(xy)^q = ((xy)^{1/b})^a$.
+        By Lemma 5.6.6(f), this is equivalent to $(x^{1/b} y^{1/b})^a$.
+        From Proposition 4.3.12, we know this is $x^{a/b} y^{a/b}$, which is of course equal to $x^q y^q$. \qed        
+    \end{enumerate}
+
+    \begin{remark}
+        Exercise 5.6.2(f) is indeed not in the third edition of \textit{Analysis I}; it is a new addition in the fourth edition.
+        Nevertheless, it is still presented here for the sake of completeness.
+    \end{remark}
+\end{exer}
+
+
+\begin{exer}{5.6.3}{
+    If $x$ is a real number, show that $\abs{x} = (x^2)^{1/2}$.
+}
+    If $x = 0$, then $(0^2)^{1/2} = 0 = \abs{0}$.
+    If $x > 0$, then $(x^2)^{1/2} = x^{2 \times 1/2} = x = \abs{x}$ by Lemma 5.6.9(b).
+    If $x < 0$, then let $y = \abs{x} = -x$, so $y > 0$.
+    We know $x^2 = (-x)^2 = y^2$.
+    From previous results, we know $(y^2)^{1/2} = y$, so $(x^2)^{1/2} = y = \abs{x}$. \qed
+\end{exer}
 
 \end{document}
